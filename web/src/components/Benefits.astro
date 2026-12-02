@@ -1,0 +1,144 @@
+---
+const benefits = [
+  {
+    title: 'Ideation & Design',
+    text: 'Sesi brainstorming mendalam untuk memahami identitas brand Anda dan mengubahnya menjadi desain UI/UX yang menjual.',
+    icon: '/images/icon-idea.svg',
+    tall: false,
+  },
+  {
+    title: 'Development',
+    text: 'Membangun struktur website yang kokoh dengan fitur-fitur canggih Framer, menjamin pengalaman pengguna yang mulus di semua perangkat.',
+    icon: '/images/icon-developer.svg',
+    tall: true,
+  },
+  {
+    title: 'Launch',
+    text: 'Go-live dengan percaya diri. Kami memastikan transisi domain lancar dan website Anda siap menarik traffic sejak hari pertama.',
+    icon: '/images/icon-launch.svg',
+    tall: false,
+  },
+];
+---
+<section class="benefits" id="cara-kerja">
+  <div class="benefits-inner">
+    <header class="benefits-header">
+      <p class="benefits-label">Cara Kerja</p>
+      <h2 class="benefits-title">
+        Wujudkan Ide, Luncurkan<br />
+        Perubahan
+      </h2>
+    </header>
+
+    <div class="benefits-cards">
+      {benefits.map((b) => (
+        <article class:list={['benefit', { tall: b.tall }]}>
+          <div class="benefit-icon">
+            <img src={b.icon} alt="" />
+          </div>
+          <div class="benefit-body">
+            <h3 class="benefit-name">{b.title}</h3>
+            <p class="benefit-desc">{b.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    background: #f9f8f8;
+    padding: 0 0 160px;
+  }
+  .benefits-inner {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .benefits-header {
+    max-width: 800px;
+    margin: 0 auto 56px;
+    text-align: center;
+  }
+  .benefits-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 19px;
+    text-transform: uppercase;
+    color: #614a44;
+    margin-bottom: 16px;
+  }
+  .benefits-title {
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.21;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  .benefits-cards {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .benefit {
+    flex: 1;
+    height: 328px;
+    padding: 32px;
+    border-radius: 24px;
+    background: linear-gradient(132deg, #2323fa 0%, #8080ff 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .benefit.tall {
+    height: 352px;
+  }
+  .benefit-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 50px rgba(97, 74, 68, 0.1);
+    display: grid;
+    place-items: center;
+  }
+  .benefit-icon img {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+  .benefit-body {
+    margin-top: auto;
+  }
+  .benefit-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 19.8px;
+    line-height: 28px;
+    letter-spacing: -0.6px;
+    margin-bottom: 12px;
+  }
+  .benefit-desc {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  @media (max-width: 900px) {
+    .benefits {
+      padding-bottom: 96px;
+    }
+    .benefits-cards {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+    .benefit,
+    .benefit.tall {
+      height: auto;
+      min-height: 260px;
+    }
+  }
+</style>

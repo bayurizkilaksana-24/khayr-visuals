@@ -1,0 +1,128 @@
+<section class="about" id="tentang">
+  <div class="about-inner">
+    <header class="about-header">
+      <h2 class="about-title">
+        Wujudkan Ide, Maksimalkan<br />
+        Potensi Bisnis di Dunia Digital
+      </h2>
+      <p class="about-lead">
+        Kami bukan developer yang mencoba mendesain. Kami adalah desainer Senior UI/UX yang mengerti cara membangun produk yang fungsional dan berdampak pada bisnis.
+      </p>
+    </header>
+
+    <div class="about-visual" id="about-visual">
+      <img
+        id="about-img"
+        src="/images/about.png"
+        alt="Sketsa wireframe landing page di layar laptop"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: #f9f8f8;
+    padding: 100px 0 160px;
+  }
+  .about-inner {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .about-header {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .about-title {
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.21;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  .about-lead {
+    max-width: 700px;
+    margin: 20px auto 0;
+    font-size: 18px;
+    line-height: 27px;
+    color: #6c748f;
+  }
+  .about-visual {
+    margin-top: 56px;
+    height: 700px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #f9f8f8;
+  }
+  .about-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.2);
+    transform-origin: center;
+    will-change: transform;
+  }
+  @media (max-width: 768px) {
+    .about {
+      padding: 72px 0 96px;
+    }
+    .about-lead {
+      font-size: 16px;
+      line-height: 24px;
+    }
+    .about-visual {
+      height: 420px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .about-visual img {
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  // Dibuat sekali, dan selalu mencari elemen terbaru saat dipakai, supaya tetap bekerja setelah berpindah halaman
+  if (!window.__aboutBound) {
+    window.__aboutBound = true;
+
+    const MAX_SCALE = 1.2;
+    const MIN_SCALE = 1.0;
+    let ticking = false;
+
+    function update() {
+      const visual = document.getElementById('about-visual');
+      const img = document.getElementById('about-img');
+      ticking = false;
+      if (!visual || !img) return;
+
+      const rect = visual.getBoundingClientRect();
+      const vh = window.innerHeight;
+
+      // progress 0 = tepi bawah visual baru menyentuh bawah layar
+      // progress 1 = tepi atas visual sudah lewat tepi atas layar
+      const total = vh + rect.height;
+      const passed = vh - rect.top;
+      const progress = Math.min(Math.max(passed / total, 0), 1);
+
+      const scale = MAX_SCALE - (MAX_SCALE - MIN_SCALE) * progress;
+      img.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    document.addEventListener('astro:page-load', onScroll);
+    onScroll();
+  }
+</script>

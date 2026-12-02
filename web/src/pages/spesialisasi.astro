@@ -1,0 +1,235 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTA from '../components/CTA.astro';
+import RevealWords from '../components/RevealWords.astro';
+
+const services = [
+  {
+    num: '1',
+    title: 'Web Development',
+    subtitle: 'Situs web yang berfungsi sebaik tampilannya',
+    desc: 'Kami mengubah ide-ide berani menjadi pengalaman digital yang mulus dan berperforma tinggi. Dengan spesialisasi pada platform no-code modern, kami memastikan setiap situs web dibangun dengan kecepatan optimal, skalabilitas yang kuat, dan struktur yang ramah SEO. Kami tidak hanya sekadar membuat situs web ada secara online, tetapi memastikannya menjadi mesin pertumbuhan bagi bisnis Anda.',
+    items: [
+      'Framer & No-Code Development',
+      'Custom CMS & Content Migration',
+      'SEO & Performance Optimization',
+      'Responsive & Adaptive Design',
+    ],
+  },
+  {
+    num: '2',
+    title: 'Branding',
+    subtitle: 'Tempat Identitas Brand Menemukan Nyawanya',
+    desc: 'Branding bukan sekadar logo, melainkan sebuah cerita dan janji kepada audiens Anda. Kami menciptakan identitas visual yang bermakna dan berdampak luas. Mulai dari penentuan strategi merek hingga perancangan desain antarmuka, kami membantu bisnis Anda tampil dengan penuh percaya diri, kejelasan pesan, dan karakter yang unik di tengah persaingan pasar.',
+    items: [
+      'Visual Identity & Logo Design',
+      'UI/UX Design & Prototyping',
+      'Product Strategy & Design System',
+      'Marketing & Brand Assets',
+    ],
+  },
+];
+---
+<Layout title="Spesialisasi – Khayr Visuals" headerTheme="light">
+  <section class="page-hero">
+    <div class="inner">
+      <p class="label rw-block" style="--d:0.1s">Spesialisasi</p>
+      <h1 class="page-title">
+        <RevealWords
+          segments={[
+            { text: 'Kami menciptakan identitas ikonik dan situs web', class: 'rw-accent' },
+            { text: 'berperforma tinggi yang memberikan dampak nyata bagi brand Anda.' },
+          ]}
+        />
+      </h1>
+    </div>
+  </section>
+
+  <section class="banner">
+    <img src="/images/spesialisasi.jpg" alt="Ruang kerja dengan laptop dan tablet" loading="lazy" />
+  </section>
+
+  <section class="services">
+    <div class="inner services-grid">
+      <aside class="services-side">
+        <h2 class="side-title">Transforming Visions into High-Performance Digital Realities.</h2>
+      </aside>
+
+      <div class="services-list">
+        {services.map((s) => (
+          <article class="service">
+            <h3 class="service-title">
+              <span class="service-num">{s.num}.</span> {s.title}
+            </h3>
+            <div class="service-body">
+              <p class="service-sub">{s.subtitle}</p>
+              <p class="service-desc">{s.desc}</p>
+              <ul class="service-items">
+                {s.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Layout>
+
+<style>
+  .inner {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Hero: putih, teks kiri, sama dengan Tentang Kami */
+  .page-hero {
+    background: #fff;
+    padding: 150px 0 80px;
+  }
+  .label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 20px;
+    text-transform: uppercase;
+    color: #614a44;
+    margin-bottom: 16px;
+  }
+  .page-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #1a1615;
+    max-width: 820px;
+  }
+
+  /* Banner gambar lebar penuh, sama dengan Tentang Kami */
+  .banner img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(1);
+  }
+
+  /* Daftar layanan dengan tiga kolom: judul di kiri, layanan di kanan */
+  .services {
+    background: #fff;
+    padding: 96px 0 128px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .services-side {
+    position: sticky;
+    top: 140px;
+  }
+  .side-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #1a1615;
+  }
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+  }
+  .service {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .service-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #1a1615;
+  }
+  .service-num {
+    margin-right: 4px;
+  }
+  .service-sub {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #1a1615;
+    margin-bottom: 24px;
+  }
+  .service-desc {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 26px;
+    color: #6c748f;
+    margin-bottom: 32px;
+  }
+
+  /* Daftar poin dengan garis pemisah, lebar mengikuti item terpanjang */
+  .service-items {
+    list-style: none;
+    padding: 0;
+    width: fit-content;
+  }
+  .service-items li {
+    position: relative;
+    padding: 14px 0 14px 18px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 22px;
+    color: #6c748f;
+    border-bottom: 1px solid #e1e3ec;
+  }
+  .service-items li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #1a1615;
+  }
+
+  @media (max-width: 900px) {
+    .page-hero {
+      padding: 120px 0 56px;
+    }
+    .banner img {
+      height: 220px;
+    }
+    .services {
+      padding: 72px 0 96px;
+    }
+    .services-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .services-side {
+      position: static;
+    }
+    .side-title {
+      font-size: 24px;
+    }
+    .services-list {
+      gap: 64px;
+    }
+    .service {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .service-sub {
+      font-size: 18px;
+    }
+  }
+</style>

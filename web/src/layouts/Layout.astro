@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const { title, headerTheme = 'dark' } = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet" />
+    <ClientRouter />
+  </head>
+  <body>
+    <Header theme={headerTheme} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  /* Animasi perpindahan antar halaman: halaman lama memudar dan naik, halaman baru masuk dari bawah */
+  ::view-transition-old(root) {
+    animation: 350ms cubic-bezier(0.4, 0, 1, 1) both page-out;
+  }
+  ::view-transition-new(root) {
+    animation: 600ms cubic-bezier(0.22, 1, 0.36, 1) both page-in;
+  }
+
+  @keyframes page-out {
+    to {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  /* Blur reveal untuk teks hero: kata dimulai dari blur dan transparan, lalu menjadi tajam */
+  @keyframes blur-reveal {
+    0% {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(0.35em);
+    }
+    60% {
+      filter: blur(0);
+    }
+    100% {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+  }
+
+  /* Satu kata (dipakai oleh komponen RevealWords) */
+  .rw {
+    display: inline-block;
+    opacity: 0;
+    animation: blur-reveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--d, 0.3s) + var(--i, 0) * var(--step, 0.06s));
+  }
+
+  /* Satu blok utuh, misalnya label di atas judul */
+  .rw-block {
+    opacity: 0;
+    animation: blur-reveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0.1s);
+  }
+
+  /* Kata berwarna aksen dan kata tebal */
+  .rw-accent {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .rw-strong {
+    font-weight: 700;
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+    }
+    .rw,
+    .rw-block {
+      opacity: 1;
+      filter: none;
+      transform: none;
+      animation: none;
+    }
+  }
+</style>

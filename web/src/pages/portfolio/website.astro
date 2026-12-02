@@ -1,0 +1,195 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CTA from '../../components/CTA.astro';
+import RevealWords from '../../components/RevealWords.astro';
+
+const projects = [
+  {
+    title: 'Klinik Dermatologi & Kecantikan',
+    domain: 'rayendraclinic.com',
+    url: 'https://rayendraclinic.com/',
+    link: 'https://rayendraclinic.co.id/',
+    desc: 'Kami menghadirkan pengalaman digital yang elegan dan menenangkan bagi klinik dermatologi terkemuka. Fokus utama pada proyek ini adalah menyajikan katalog perawatan estetika secara informatif, integrasi jadwal dokter yang memudahkan pasien, serta visualisasi teknologi medis terkini untuk membangun kepercayaan pasien terhadap kualitas layanan premium Rayendra Clinic.',
+    src: '/images/detail-rayendra.avif',
+    alt: 'Tampilan website Rayendra Clinic',
+  },
+  {
+    title: 'Garasi Sem9 Rent Car',
+    domain: 'garasisem9.com',
+    url: 'https://garasisem9.com/',
+    link: 'https://garasisem9.framer.website/',
+    desc: 'Transformasi layanan transportasi menjadi platform reservasi yang praktis dan terpercaya. Website ini dirancang untuk menonjolkan kemudahan pemesanan unit kendaraan, transparansi paket sewa mobil plus driver, serta integrasi fitur chat langsung untuk mendukung kebutuhan perjalanan dinas maupun wisata secara real-time dan responsif.',
+    src: '/images/detail-garasi.avif',
+    alt: 'Tampilan website Garasi Sem9',
+  },
+  {
+    title: 'KitaAja Digital Agency',
+    domain: 'kitaaja.net',
+    url: 'https://www.kitaaja.net/',
+    link: 'https://www.kitaaja.net/',
+    desc: 'KitaAja Digital Agency adalah partner digital bagi bisnis yang ingin berkembang melalui kombinasi strategi, kreativitas, dan eksekusi digital. KitaAja membantu brand membangun identitas yang kuat, meningkatkan visibilitas, serta menciptakan pengalaman digital yang relevan dengan target audiensnya.',
+    src: '/images/kita-aja.png',
+    alt: 'Tampilan website KitaAja',
+  },
+];
+---
+<Layout title="Website – Portfolio – Khayr Visuals">
+  <div class="detail-page">
+    <section class="hero">
+      <div class="inner">
+        <p class="label rw-block" style="--d:0.1s">Website</p>
+        <h1 class="page-title">
+          <RevealWords
+            segments={[
+              { text: 'Anda tidak perlu semua jawaban untuk memulai.', class: 'rw-strong' },
+              { text: 'Hanya sebuah visi, kami akan membantu mewujudkannya, dengan indah dan cemerlang.' },
+            ]}
+          />
+        </h1>
+      </div>
+    </section>
+
+    <section class="projects">
+      <div class="inner">
+        {projects.map((p) => (
+          <article class="project">
+            <div class="project-text">
+              <h2 class="project-title">{p.title}</h2>
+              <a href={p.url} class="project-domain" target="_blank" rel="noopener">{p.domain}</a>
+              <p class="project-desc">{p.desc}</p>
+            </div>
+            <a href={p.link} class="project-visual" target="_blank" rel="noopener" aria-label={`Kunjungi ${p.title}`}>
+              <img src={p.src} alt={p.alt} loading="lazy" />
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <CTA />
+</Layout>
+
+<style>
+  .inner {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Halaman detail berlatar hitam, sesuai desain */
+  .detail-page {
+    background: #000;
+    color: #fff;
+  }
+
+  .hero {
+    padding: 150px 0 120px;
+  }
+  .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    line-height: 24px;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .page-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #fff;
+    max-width: 820px;
+  }
+
+  /* Daftar proyek: teks kiri, gambar kanan */
+  .projects {
+    padding: 0 0 80px;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 40px;
+    align-items: start;
+    padding: 80px 0;
+  }
+  .project-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.25;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .project-domain {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 40px;
+  }
+  .project-desc {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 24px;
+    color: #9aa0b4;
+  }
+
+  /* Gambar sekarang berupa tautan ke website proyek */
+  .project-visual {
+    display: block;
+    aspect-ratio: 721 / 424;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #111;
+    cursor: pointer;
+  }
+  .project-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project-visual:hover img {
+    transform: scale(1.03);
+  }
+  .project-visual:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  /* Footer ikut gelap agar serasi dengan halaman detail */
+  :global(body:has(.detail-page) .footer-bottom) {
+    background: #000;
+    color: #fff;
+  }
+  :global(body:has(.detail-page) .footer-bottom a) {
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-visual img {
+      transition: none;
+    }
+    .project-visual:hover img {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      padding: 120px 0 72px;
+    }
+    .project {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 56px 0;
+    }
+    .project-domain {
+      margin-bottom: 24px;
+    }
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+const features = [
+  {
+    title: ['Solusi Website', 'Lengkap & Siap', 'Pakai'],
+    text: 'Dari konsep desain hingga website live, kami urus semuanya untuk Anda. Desain modern, tampilan rapi, dan sistem yang mudah dikelola. Sempurna untuk bisnis Anda yang ingin tampil lebih profesional di mata pelanggan.',
+    image: '/images/feature-1.jpg',
+    alt: 'Meja kerja dengan monitor yang menampilkan desain website',
+    reverse: false,
+  },
+  {
+    title: ['Ubah Desain', 'Menjadi Website', 'Nyata'],
+    text: 'Punya desain website tapi belum live? Tim kami siap mengkonversi file desain Anda menjadi website profesional yang siap pakai. Tampilan rapi, responsif, dan mudah dikelola tanpa ribet. Solusi tepat untuk yang ingin Go-Live lebih cepat.',
+    image: '/images/feature-2.jpg',
+    alt: 'Tablet menampilkan wireframe desain website',
+    reverse: true,
+  },
+  {
+    title: ['Optimasi', 'Kecepatan &', 'Tampilan', 'Website'],
+    text: 'Bikin website Anda lebih ringan dan nyaman diakses oleh pelanggan. Kami bantu mempercepat loading dan menambahkan sentuhan animasi yang bikin pengunjung betah berlama-lama. Website lancar, jualan pun makin lancar.',
+    image: '/images/feature-3.jpg',
+    alt: 'Grafik statistik kecepatan website',
+    reverse: false,
+  },
+];
+---
+<section class="features">
+  <div class="features-inner">
+    {features.map((f) => (
+      <article class:list={['feature', { reverse: f.reverse }]}>
+        <div class="feature-visual">
+          <div class="feature-card">
+            <img src={f.image} alt={f.alt} loading="lazy" />
+          </div>
+        </div>
+        <div class="feature-text">
+          <h2 class="feature-title">
+            {f.title.map((line) => <span>{line}</span>)}
+          </h2>
+          <p class="feature-desc">{f.text}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .features {
+    background: #f9f8f8;
+    padding: 0 0 160px;
+  }
+  .features-inner {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+  }
+  .feature {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 695px;
+  }
+  .feature.reverse {
+    flex-direction: row-reverse;
+  }
+  .feature-visual {
+    width: 588px;
+    height: 695px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    background: linear-gradient(to bottom, rgba(35, 35, 250, 0.2), rgba(255, 255, 255, 0.5) 61%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .feature-card {
+    width: 508px;
+    height: 615px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .feature-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .feature-text {
+    width: 420px;
+    flex-shrink: 0;
+  }
+  .feature-title {
+    font-size: clamp(2rem, 3.25vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+  .feature-title span {
+    display: block;
+  }
+  .feature-desc {
+    font-size: 16px;
+    line-height: 24px;
+    color: #6c748f;
+  }
+
+  @media (max-width: 900px) {
+    .features {
+      padding-bottom: 96px;
+    }
+    .features-inner {
+      gap: 72px;
+    }
+    .feature,
+    .feature.reverse {
+      flex-direction: column;
+      height: auto;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .feature-visual {
+      width: 100%;
+      height: auto;
+      padding: 24px 24px 0;
+    }
+    .feature-card {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 508 / 615;
+    }
+    .feature-text {
+      width: 100%;
+    }
+  }
+</style>

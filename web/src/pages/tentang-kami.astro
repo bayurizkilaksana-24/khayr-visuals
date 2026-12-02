@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import RevealWords from '../components/RevealWords.astro';
+---
+<Layout title="Tentang Kami – Khayr Visuals" headerTheme="light">
+  <section class="page-hero">
+    <div class="inner">
+      <p class="label rw-block" style="--d:0.1s">Tentang Kami</p>
+      <h1 class="page-title">
+        <RevealWords
+          segments={[
+            { text: 'Partner Digital untuk Brand yang Ingin' },
+            { text: 'Tampil Beda', class: 'rw-accent' },
+          ]}
+        />
+      </h1>
+      <p class="lead">
+        <RevealWords
+          delay={0.9}
+          step={0.035}
+          segments={[
+            { text: 'Khayr Visuals adalah studio desain strategis yang dijalankan oleh desainer senior dengan pengalaman lebih dari' },
+            { text: '7 tahun', class: 'rw-strong' },
+            { text: 'di industri UI/UX. Kami tidak hanya membuat website yang cantik, kami membangun identitas digital yang profesional dan terpercaya. Fokus kami adalah membantu brand yang ingin tampil menonjol di pasar dengan desain yang berbicara langsung kepada target pelanggan.' },
+          ]}
+        />
+      </p>
+    </div>
+  </section>
+
+  <section class="banner">
+    <img src="/images/tentang-kami.jpg" alt="Tangan seseorang mengetik di laptop dan memegang pena" loading="lazy" />
+  </section>
+
+  <section class="philosophy">
+    <div class="inner">
+      <p class="label">Filosofi</p>
+      <h2 class="section-title">
+        <span class="accent">Kebaikan, Manfaat dan Dampak Positif</span> bagi Brand
+      </h2>
+      <p class="lead">
+        Berakar dari kata “<strong class="accent">khayr</strong>” — yang berarti kebaikan, manfaat, dan dampak positif — pekerjaan kami dipandu oleh misi yang lebih dalam: <strong class="final">untuk menciptakan pengalaman digital yang tidak hanya tampak baik, tetapi juga memberikan kebaikan.</strong>
+      </p>
+    </div>
+  </section>
+
+  <FAQ theme="light" />
+
+  <CTA />
+</Layout>
+
+<style>
+  /* Container sejajar dengan section FAQ: lebar 1072px, sisi kiri di 184px pada layar 1440px */
+  .inner {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Hero: tanpa background, teks gelap di atas putih */
+  .page-hero {
+    background: #fff;
+    padding: 130px 0 72px;
+  }
+  .label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 20px;
+    text-transform: uppercase;
+    color: #614a44;
+    margin-bottom: 16px;
+  }
+  .page-title,
+  .section-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: #1a1615;
+    max-width: 560px;
+    margin-bottom: 20px;
+  }
+  .accent {
+    color: var(--accent);
+  }
+  .lead {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #6c748f;
+    max-width: 520px;
+  }
+  .lead strong {
+    color: #1a1615;
+    font-weight: 700;
+  }
+  .lead :global(.rw-strong) {
+    color: #1a1615;
+  }
+  .lead .accent {
+    font-weight: 700;
+  }
+  .lead .final {
+    color: #6c748f;
+    font-weight: 700;
+  }
+
+  /* Banner gambar lebar penuh, hitam putih */
+  .banner img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(1);
+  }
+
+  /* Filosofi */
+  .philosophy {
+    background: #fff;
+    padding: 128px 0 50px;
+  }
+
+  @media (max-width: 768px) {
+    .page-hero {
+      padding: 110px 0 56px;
+    }
+    .page-title,
+    .section-title {
+      font-size: 2.25rem;
+      line-height: 1.2;
+    }
+    .lead {
+      font-size: 15px;
+    }
+    .banner img {
+      height: 220px;
+    }
+    .philosophy {
+      padding: 72px 0 40px;
+    }
+  }
+</style>

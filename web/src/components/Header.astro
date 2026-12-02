@@ -1,0 +1,280 @@
+---
+const nav = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Tentang Kami', href: '/tentang-kami' },
+  { label: 'Spesialisasi', href: '/spesialisasi' },
+  { label: 'Portfolio', href: '/portfolio' },
+];
+const whatsapp = 'https://wa.me/[nomor]';
+const { theme = 'dark' } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class:list={['site-header', theme]} id="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo" aria-label="Khayr Visuals">
+      <img src="/images/logo.svg" alt="Khayr Visuals" />
+    </a>
+
+    <nav class="nav">
+      {nav.map((item) => (
+        <a href={item.href} class:list={[{ active: item.href === current }]}>{item.label}</a>
+      ))}
+      <a href={whatsapp} class="nav-btn" target="_blank" rel="noopener">Konsultasi</a>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-nav">
+      {nav.map((item) => (
+        <a href={item.href} class:list={[{ active: item.href === current }]}>{item.label}</a>
+      ))}
+    </nav>
+    <a href={whatsapp} class="mobile-cta" target="_blank" rel="noopener">Konsultasi</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    height: 112px;
+    background: transparent;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .site-header.scrolled {
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  }
+  .header-inner {
+    height: 100%;
+    padding: 0 12.8vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo img {
+    width: 94px;
+    height: 35px;
+    display: block;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 16px;
+  }
+  .nav a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .nav-btn {
+    height: 48px;
+    padding: 0 26px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 56px;
+    background: var(--accent);
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 13.6px;
+    box-shadow: 0 1px 2px rgba(24, 32, 60, 0.08);
+  }
+
+  /* Tema gelap (default, dipakai di Beranda) */
+  .site-header.dark:not(.scrolled) .logo img {
+    filter: brightness(0) invert(1);
+  }
+  .site-header.dark:not(.scrolled) .nav a {
+    color: #fff;
+  }
+  .site-header.dark.scrolled .nav a {
+    color: var(--muted);
+  }
+  .site-header.dark.scrolled .nav a.active {
+    color: var(--text);
+  }
+
+  /* Tema terang (dipakai di Tentang Kami): logo warna asli, teks hitam */
+  .site-header.light .nav a {
+    color: #1a1615;
+  }
+  .site-header.light .nav a.active {
+    font-weight: 600;
+  }
+
+  /* Tombol burger: tersembunyi di desktop */
+  .menu-toggle {
+    display: none;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    color: #1a1615;
+  }
+  .site-header.dark:not(.scrolled):not(.menu-open) .menu-toggle {
+    color: #fff;
+  }
+  .menu-toggle span {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease, top 0.3s ease;
+  }
+  .menu-toggle span:nth-child(1) {
+    top: 15px;
+  }
+  .menu-toggle span:nth-child(2) {
+    top: 21px;
+  }
+  .menu-toggle span:nth-child(3) {
+    top: 27px;
+  }
+  .site-header.menu-open .menu-toggle span:nth-child(1) {
+    top: 21px;
+    transform: rotate(45deg);
+  }
+  .site-header.menu-open .menu-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+  .site-header.menu-open .menu-toggle span:nth-child(3) {
+    top: 21px;
+    transform: rotate(-45deg);
+  }
+
+  /* Panel menu mobile: tersembunyi di desktop */
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .site-header {
+      height: 80px;
+    }
+    .header-inner {
+      padding: 0 20px;
+    }
+    .logo img {
+      width: 80px;
+      height: 30px;
+    }
+
+    /* Di mobile, navigasi desktop disembunyikan dan diganti burger */
+    .nav {
+      display: none;
+    }
+    .menu-toggle {
+      display: block;
+    }
+
+    .mobile-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px 24px 40px;
+      background: #fff;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    }
+    .site-header.menu-open .mobile-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+    }
+    .mobile-nav a {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      color: #1a1615;
+      text-decoration: none;
+      padding: 18px 0;
+      border-bottom: 1px solid #e1e3ec;
+    }
+    .mobile-nav a.active {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .mobile-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      border-radius: 100px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    // Satu kali saja per halaman penuh; elemen selalu dicari ulang agar tetap bekerja setelah berpindah halaman
+    if (!window.__headerBound) {
+      window.__headerBound = true;
+
+      document.addEventListener('click', (e) => {
+        const header = document.getElementById('site-header');
+        if (!header) return;
+
+        const toggle = e.target.closest('#menu-toggle');
+        if (toggle) {
+          const open = header.classList.toggle('menu-open');
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+          return;
+        }
+
+        // Menutup menu saat salah satu tautan di dalam panel diklik
+        if (e.target.closest('.mobile-menu a')) {
+          header.classList.remove('menu-open');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const header = document.getElementById('site-header');
+          if (header) header.classList.remove('menu-open');
+        }
+      });
+    }
+
+    const onScroll = () => {
+      const header = document.getElementById('site-header');
+      if (header) header.classList.toggle('scrolled', window.scrollY > 20);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('astro:page-load', onScroll);
+    onScroll();
+  })();
+</script>

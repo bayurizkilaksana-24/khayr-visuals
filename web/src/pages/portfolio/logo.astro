@@ -1,0 +1,166 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CTA from '../../components/CTA.astro';
+import RevealWords from '../../components/RevealWords.astro';
+
+const logos = [
+  { src: '/images/logo-page-lemoya.avif', alt: 'Logo LEMOYA – Dengan Air Kita Hidup' },
+  { src: '/images/logo-page-garasi.avif', alt: 'Logo Garasi.Sem9 – Rent Car' },
+  { src: '/images/logo-page-warung-garasi.avif', alt: 'Logo Warung Garasi – Art & Taste' },
+  { src: '/images/logo-page-sianalle.avif', alt: 'Logo Sianalle – Skin Care' },
+  { src: '/images/logo-page-taku.avif', alt: 'Logo Taku – Tandur Tuku Selaras' },
+  { src: '/images/logo-page-glms.avif', alt: 'Logo glms – Guna Alumaris, Manah & Sukma' },
+  { src: '/images/logo-page-buburmaskas.avif', alt: 'Logo Mas Kos – Bubur Ayam Spesial Pandan Wangi' },
+  { src: '/images/logo-page-snd.png', alt: 'Logo SND - Societe Nurture Dept' },
+];
+---
+<Layout title="Logo – Portfolio – Khayr Visuals">
+  <section class="logo-hero">
+    <div class="inner">
+      <p class="label rw-block" style="--d:0.1s">Logo</p>
+      <h1 class="page-title">
+        <RevealWords segments={[{ text: 'Mulai dengan visi, tumbuh dengan identitas.' }]} />
+      </h1>
+      <p class="lead">
+        <RevealWords
+          delay={0.8}
+          step={0.035}
+          segments={[
+            { text: 'Kami percaya setiap ide besar dimulai dari sebuah visi sederhana. Biarkan kami membantunya tumbuh melalui desain logo yang berkarakter dan elegan.' },
+          ]}
+        />
+      </p>
+    </div>
+  </section>
+
+  <section class="logofolio">
+    <div class="inner">
+      <p class="intro">
+        Selamat datang di logofolio kami, arsip yang mendokumentasikan setiap logo yang telah kami buat selama bertahun-tahun.
+      </p>
+
+      <div class="logo-grid">
+        {logos.map((l) => (
+          <div class="logo-cell">
+            <img src={l.src} alt={l.alt} loading="lazy" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Layout>
+
+<style>
+  .inner {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Hero: hitam, sesuai desain */
+  .logo-hero {
+    background: #000;
+    color: #fff;
+    padding: 180px 0 120px;
+  }
+  .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    line-height: 24px;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .page-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4.4vw, 3.9rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #fff;
+    max-width: 760px;
+    margin-bottom: 24px;
+  }
+  .lead {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    line-height: 27px;
+    color: #9aa0b4;
+    max-width: 640px;
+  }
+
+  /* Logofolio: putih */
+  .logofolio {
+    background: #fff;
+    padding: 120px 0 140px;
+  }
+  .intro {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    line-height: 28px;
+    color: #6c748f;
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 96px;
+  }
+
+  /* Grid tiga kolom, item terakhir otomatis di tengah bila jumlahnya ganjil */
+  .logo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 120px;
+  }
+  .logo-cell {
+    width: 33.333%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-cell img {
+    max-width: 70%;
+    max-height: 160px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: grayscale(1);
+    transition: filter 0.4s ease;
+  }
+  .logo-cell:hover img {
+    filter: grayscale(0);
+  }
+
+  /* Footer ikut gelap, sesuai desain halaman logo */
+  :global(body:has(.logo-hero) .footer-bottom) {
+    background: #000;
+    color: #fff;
+  }
+  :global(body:has(.logo-hero) .footer-bottom a) {
+    color: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .logo-hero {
+      padding: 140px 0 80px;
+    }
+    .logofolio {
+      padding: 80px 0 96px;
+    }
+    .intro {
+      margin-bottom: 64px;
+    }
+    .logo-grid {
+      row-gap: 64px;
+    }
+    .logo-cell {
+      width: 50%;
+      height: 140px;
+    }
+    .logo-cell img {
+      max-height: 110px;
+    }
+  }
+</style>

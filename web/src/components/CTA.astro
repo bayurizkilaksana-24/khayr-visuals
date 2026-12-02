@@ -1,0 +1,63 @@
+---
+const whatsapp = 'https://wa.me/6287778088602';
+---
+<section class="cta">
+  <div class="cta-content">
+    <h2 class="cta-title">
+      Let's build<br />
+      the Future
+    </h2>
+    <a href={whatsapp} class="cta-btn" target="_blank" rel="noopener">
+      Mulai Project Anda Sekarang!
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    height: 850px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2323fa url('/images/hero.png') center / cover no-repeat;
+    border-radius: 0 0 60px 60px;
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+  }
+  .cta-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 88px;
+    line-height: 68px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 246.55px;
+    height: 60px;
+    border-radius: 96px;
+    background: #f8faff;
+    border: 1px solid #e1e3ec;
+    color: #6c748f;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 13.8px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 900px) {
+    .cta {
+      height: 640px;
+      border-radius: 0 0 32px 32px;
+    }
+    .cta-title {
+      font-size: 56px;
+      line-height: 48px;
+    }
+  }
+</style>

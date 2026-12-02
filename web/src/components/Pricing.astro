@@ -1,0 +1,260 @@
+---
+const whatsapp = 'https://wa.me/[nomor]';
+
+const plans = [
+  {
+    name: 'Lite',
+    price: 'Rp3,5Juta',
+    notes: [
+      'Pembayaran Pertama',
+      'Setara IDR 300rb/bulan',
+      'Next year: Only IDR 1.35M (Estimasi Renewal)',
+    ],
+    desc: 'Ideal untuk Product Launch, Personal Branding atau Event Landing Page',
+    features: [
+      'Up to 5 Halaman',
+      'Custom Framer Design',
+      'Mobile Responsive',
+      'Integrasi Kontak & Whatsapp',
+      'Basic SEO (Meta tags & Indexing)',
+      'Domain & Hosting (Hemat 60% untuk perpanjangan tahun depan)',
+      'Waktu Pengerjaan 3-5 Hari Kerja',
+    ],
+    pro: false,
+  },
+  {
+    name: 'Growth',
+    price: 'Rp7,8Juta',
+    notes: [
+      'Pembayaran Pertama',
+      'Setara IDR 650rb-an/bulan',
+      'Next year: Only IDR 3.45M (Renewal)',
+    ],
+    desc: 'Ideal untuk: Perusahaan, Agency, Startup, dan Bisnis yang butuh kredibilitas lebih.',
+    features: [
+      'Up to 15 Halaman (Home, About, Service, Portfolio/Blog, Contact, dll)',
+      'CMS Integrations',
+      'Custom Interactions',
+      'Advanced SEO Setup',
+      'Social Media Integrations',
+      'Domain & Hosting (Hemat 60% untuk perpanjangan tahun depan)',
+      'Waktu Pengerjaan 7-14 Hari Kerja',
+    ],
+    pro: false,
+  },
+  {
+    name: 'Pro',
+    price: 'Custom Price',
+    priceNote: 'Berdasarkan kebutuhan dan skala bisnis Anda',
+    notes: [],
+    desc: 'Bisnis skala besar, Portal Informasi, atau Brand yang mengutamakan visual kompleks.',
+    features: [
+      'Halaman Tidak Terbatas',
+      'Multiple CMS Integrations',
+      'Custom Framer Design',
+      'Custom Domain & Sub-Domains',
+      'Fitur Keamanan Tambahan',
+      'Priority Support (Konsultasi dan Perbaikan selama 3 bulan pertama peluncuran)',
+      'Analytics Integration',
+      'Domain & Hosting (Hemat 60% untuk perpanjangan tahun depan)',
+      'Waktu Pengerjaan 21-30 Hari Kerja',
+    ],
+    pro: true,
+  },
+];
+---
+<section class="pricing" id="harga">
+  <div class="pricing-inner">
+    <header class="pricing-header">
+      <p class="pricing-label">Harga</p>
+      <h2 class="pricing-title">
+        Investasi Tepat untuk<br />
+        Branding Berkelas
+      </h2>
+    </header>
+
+    <div class="plans">
+      {plans.map((p) => (
+        <article class:list={['plan', { pro: p.pro }]}>
+          <h3 class="plan-name">{p.name}</h3>
+          <p class="plan-price">{p.price}</p>
+          {p.priceNote && <p class="plan-price-note">{p.priceNote}</p>}
+
+          {p.notes.length > 0 && (
+            <ul class="plan-notes">
+              {p.notes.map((n) => <li>{n}</li>)}
+            </ul>
+          )}
+
+          <p class="plan-desc">{p.desc}</p>
+
+          <ul class="plan-features">
+            {p.features.map((f) => (
+              <li>
+                <img
+                  src={p.pro ? '/images/icon-check-white.svg' : '/images/icon-check.svg'}
+                  alt=""
+                />
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a href={whatsapp} class="plan-btn" target="_blank" rel="noopener">Hubungi</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing {
+    background: #f9f8f8;
+    padding: 0 0 160px;
+  }
+  .pricing-inner {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .pricing-header {
+    max-width: 800px;
+    margin: 0 auto 56px;
+    text-align: center;
+  }
+  .pricing-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14.8px;
+    line-height: 19px;
+    text-transform: uppercase;
+    color: #614a44;
+    margin-bottom: 16px;
+  }
+  .pricing-title {
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.21;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  .plans {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .plan {
+    flex: 1;
+    padding: 32px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 32px rgba(24, 32, 60, 0.06);
+    color: #453f3d;
+  }
+  .plan.pro {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .plan-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 39.5px;
+    line-height: 48px;
+    letter-spacing: -1.2px;
+    color: #1a1615;
+    margin-bottom: 24px;
+  }
+  .plan.pro .plan-name {
+    color: #fff;
+  }
+  .plan-price {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 48px;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .plan.pro .plan-price {
+    color: #fff;
+  }
+  .plan-price-note {
+    font-size: 14px;
+    line-height: 17px;
+    margin-bottom: 24px;
+  }
+  .plan-notes {
+    list-style: disc;
+    padding-left: 18px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 17px;
+    color: #ababab;
+  }
+  .plan-notes li + li {
+    margin-top: 4px;
+  }
+  .plan-desc {
+    font-size: 16px;
+    line-height: 24px;
+    margin-bottom: 24px;
+  }
+  .plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .plan-features img {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .plan-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 55px;
+    border-radius: 100px;
+    background: #f4f1ee;
+    color: #1a1615;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .plan.pro .plan-btn {
+    background: #fff;
+    color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .pricing {
+      padding-bottom: 96px;
+    }
+    .plans {
+      flex-direction: column;
+      gap: 16px;
+    }
+    .plan-name {
+      font-size: 32px;
+      line-height: 40px;
+    }
+    .plan-price {
+      font-size: 32px;
+      line-height: 40px;
+    }
+  }
+</style>

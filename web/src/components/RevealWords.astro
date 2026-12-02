@@ -1,0 +1,19 @@
+---
+// Memecah teks menjadi kata-kata agar setiap kata bisa dianimasikan satu per satu.
+// segments: [{ text: 'Kata-kata', class?: 'rw-accent' | 'rw-strong' }]
+const { segments = [], delay = 0.3, step = 0.06 } = Astro.props;
+
+const tokens = [];
+let idx = 0;
+for (const seg of segments) {
+  for (const word of seg.text.split(/\s+/).filter(Boolean)) {
+    tokens.push({ text: word, cls: seg.class ?? '', i: idx++ });
+  }
+}
+---
+{tokens.map((t, n) => (
+  <>
+    {n > 0 && ' '}
+    <span class:list={['rw', t.cls]} style={`--i:${t.i};--d:${delay}s;--step:${step}s`}>{t.text}</span>
+  </>
+))}

@@ -1,0 +1,164 @@
+---
+const whatsapp = 'https://wa.me/[nomor]';
+
+// Judul dipecah per kata agar setiap kata bisa dianimasikan satu per satu
+const lines = [
+  ['Desain', 'Profesional', 'untuk'],
+  ['Bisnis', 'yang', 'Ingin'],
+  ['Naik', 'Kelas'],
+];
+let wordIndex = 0;
+---
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow reveal">Framer Expert &amp; UI/UX Studio</p>
+    <h1 class="hero-title">
+      {lines.map((line) => (
+        <span class="line">
+          {line.map((word, wi) => {
+            const i = wordIndex++;
+            return (
+              <>
+                <span class="word" style={`--i:${i}`}>{word}</span>
+                {wi < line.length - 1 ? ' ' : ''}
+              </>
+            );
+          })}
+        </span>
+      ))}
+    </h1>
+    <a href={whatsapp} class="hero-btn reveal-btn" target="_blank" rel="noopener">Konsultasi</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 640px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    border-radius: 0 0 60px 60px;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('/images/hero.png') center / cover no-repeat;
+    z-index: 0;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-left: 12.8vw;
+    padding-right: 24px;
+  }
+  .hero-eyebrow {
+    font-size: 20px;
+    line-height: 30px;
+    margin-bottom: 46px;
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 4.4vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.23;
+    letter-spacing: -0.03em;
+    margin-bottom: 42px;
+  }
+  .line {
+    display: block;
+  }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 167px;
+    height: 55px;
+    border-radius: 100px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15.6px;
+    text-decoration: none;
+  }
+
+  /* Blur reveal: kata dimulai dari blur dan transparan, lalu menjadi tajam */
+  @keyframes blur-reveal {
+    0% {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(0.35em);
+    }
+    60% {
+      filter: blur(0);
+    }
+    100% {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+  }
+
+  .word {
+    display: inline-block;
+    opacity: 0;
+    animation: blur-reveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.3s + var(--i) * 0.09s);
+  }
+
+  .hero-eyebrow.reveal {
+    opacity: 0;
+    animation: blur-reveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.1s;
+  }
+
+  .reveal-btn {
+    opacity: 0;
+    animation: blur-reveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 1.5s;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      height: auto;
+      min-height: 100svh;
+      padding: 140px 0 80px;
+      border-radius: 0 0 32px 32px;
+    }
+    .hero-content {
+      padding: 0 20px;
+    }
+    .hero-eyebrow {
+      font-size: 16px;
+      line-height: 24px;
+      margin-bottom: 28px;
+    }
+    .hero-title {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 32px;
+    }
+    .hero-btn {
+      height: 52px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .word,
+    .hero-eyebrow.reveal,
+    .reveal-btn {
+      opacity: 1;
+      filter: none;
+      transform: none;
+      animation: none;
+    }
+  }
+</style>

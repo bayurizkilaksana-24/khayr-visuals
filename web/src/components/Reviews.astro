@@ -1,0 +1,190 @@
+---
+const logos = [
+  { src: '/images/logo-rayendra.png', alt: 'Rayendra Dermatology & Aesthetic Center', h: 36 },
+  { src: '/images/logo-garasi-sem9.png', alt: 'Garasi Sem9', h: 54 },
+  { src: '/images/kitaaja-logo.png', alt: 'LeMoya', h: 60 },
+  { src: '/images/logo-warung-garasi.png', alt: 'Warung Garasi', h: 70 },
+];
+
+const reviews = [
+  {
+    size: 'large',
+    quote:
+      'Kami benar-benar terkesan dengan situs web yang dibangun oleh Khayr.visuals. Dari konsultasi pertama hingga peluncuran akhir, semuanya terasa lancar dan profesional. Desainnya dengan sempurna mencerminkan identitas klinik kami — bersih, menenangkan, dan dapat dipercaya. Sekarang, pasien kami merasa jauh lebih mudah untuk menavigasi layanan kami dan menghubungi kami langsung melalui situs ini. Sangat kami rekomendasikan untuk brand mana pun yang ingin meningkatkan kehadiran digital mereka.',
+    name: 'Dr. dr. Raendi Rayendra, Sp.DVE, M.Kes, FINSDV',
+    role: 'Owner Klinik Rayendra',
+  },
+  {
+    size: 'small',
+    quote:
+      'Kemarin sempet bingung nyari jasa buat website, akhirnya nemu khayrvisual di instagram, saya coba pakai jasanya, responnya cepat & hasilnya bagus. Saya sangat merekomendasikan untuk UMKM maupun bisnis menengah keatas.',
+    name: 'Muhammad Satria Alghoni',
+    role: 'Owner Garasi Sem9',
+  },
+];
+---
+<section class="reviews">
+  <div class="reviews-inner">
+    <div class="clients">
+      <p class="eyebrow">Klien</p>
+      <h2 class="section-title">Mereka yang Percaya Kami</h2>
+      <div class="logos">
+        {logos.map((l) => (
+          <img src={l.src} alt={l.alt} style={`height: ${l.h}px`} loading="lazy" />
+        ))}
+      </div>
+    </div>
+
+    <div class="review-head">
+      <p class="eyebrow">Review</p>
+      <h2 class="section-title">Apa Kata Mereka</h2>
+    </div>
+
+    <div class="review-cards">
+      {reviews.map((r) => (
+        <figure class:list={['review', r.size]}>
+          <blockquote class="review-quote">{r.quote}</blockquote>
+          <figcaption class="review-author">
+            <strong class="review-name">{r.name}</strong>
+            <span class="review-role">{r.role}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    background: #f9f8f8;
+    padding: 0 0 160px;
+  }
+  .reviews-inner {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 19px;
+    text-transform: uppercase;
+    color: #000;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.21;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    text-align: center;
+  }
+
+  /* Klien */
+  .clients {
+    text-align: center;
+    margin-bottom: 150px;
+  }
+  .logos {
+    margin-top: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 72px;
+  }
+    .logos img {
+    width: auto;
+    display: block;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: filter 0.4s ease, opacity 0.4s ease;
+  }
+  .logos img:hover {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+
+  /* Review */
+  .review-head {
+    margin-bottom: 56px;
+  }
+  .review-cards {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+   .review {
+    margin: 0;
+    padding: 32px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 32px rgba(24, 32, 60, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .review.large {
+    flex: 0 0 493px;
+    height: 440px;
+  }
+  .review.small {
+    flex: 1;
+    height: 278px;
+  }
+  .review-quote {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 27px;
+    color: #1a1615;
+  }
+  .review-author {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .review-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    color: #453f3d;
+  }
+  .review-role {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 21px;
+    color: #757170;
+  }
+
+  @media (max-width: 900px) {
+    .reviews {
+      padding-bottom: 96px;
+    }
+    .clients {
+      margin-bottom: 96px;
+    }
+    .logos {
+      gap: 32px;
+    }
+    .review-cards {
+      flex-direction: column;
+    }
+    .review.large,
+    .review.small {
+      flex: none;
+      width: 100%;
+      height: auto;
+    }
+  }
+</style>
