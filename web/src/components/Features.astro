@@ -47,6 +47,7 @@ const features = [
   .features {
     background: #f9f8f8;
     padding: 0 0 160px;
+    overflow-x: hidden;
   }
   .features-inner {
     max-width: 1072px;
@@ -74,6 +75,7 @@ const features = [
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
   }
   .feature-card {
     width: 508px;
@@ -114,6 +116,7 @@ const features = [
     }
     .features-inner {
       gap: 72px;
+      padding: 0 20px;
     }
     .feature,
     .feature.reverse {
@@ -121,19 +124,41 @@ const features = [
       height: auto;
       gap: 32px;
       align-items: stretch;
+      justify-content: flex-start;
+      width: 100%;
     }
     .feature-visual {
       width: 100%;
       height: auto;
-      padding: 24px 24px 0;
+      min-width: 0;
+      flex-shrink: 1;
+      padding: 20px 0 0;
+      display: block;
+      background: linear-gradient(to bottom, rgba(35, 35, 250, 0.2), rgba(255, 255, 255, 0.5) 61%);
+      overflow: hidden;
     }
     .feature-card {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .feature-card img {
+      display: block;
       width: 100%;
       height: auto;
       aspect-ratio: 508 / 615;
+      object-fit: cover;
     }
     .feature-text {
       width: 100%;
+      min-width: 0;
+    }
+    .feature-title {
+      font-size: 2rem;
+      line-height: 1.2;
     }
   }
 </style>

@@ -1,52 +1,87 @@
 ---
 const logos = [
-  { src: '/images/logo-rayendra.png', alt: 'Rayendra Dermatology & Aesthetic Center', h: 36 },
-  { src: '/images/logo-garasi-sem9.png', alt: 'Garasi Sem9', h: 54 },
-  { src: '/images/kitaaja-logo.png', alt: 'LeMoya', h: 60 },
-  { src: '/images/logo-warung-garasi.png', alt: 'Warung Garasi', h: 70 },
+  { src: '/images/logo-rayendra.png', alt: 'Rayendra Dermatology & Aesthetic Center' },
+  { src: '/images/logo-garasi-sem9.png', alt: 'Garasi Sem9' },
+  { src: '/images/kitaaja-logo.png', alt: 'KitaAja Digital Agency' },
+  { src: '/images/logo-warung-garasi.png', alt: 'Warung Garasi' },
+  { src: '/images/logo-page-snd.png', alt: 'SND – Societe Nurture Dept' },
 ];
 
+// size: 'large' = kiri, 'small' = kanan, 'full' = satu baris penuh
 const reviews = [
   {
     size: 'large',
-    quote:
-      'Kami benar-benar terkesan dengan situs web yang dibangun oleh Khayr.visuals. Dari konsultasi pertama hingga peluncuran akhir, semuanya terasa lancar dan profesional. Desainnya dengan sempurna mencerminkan identitas klinik kami — bersih, menenangkan, dan dapat dipercaya. Sekarang, pasien kami merasa jauh lebih mudah untuk menavigasi layanan kami dan menghubungi kami langsung melalui situs ini. Sangat kami rekomendasikan untuk brand mana pun yang ingin meningkatkan kehadiran digital mereka.',
+    initials: 'RR',
+    quote: [
+      'Kami benar-benar terkesan dengan situs web yang dibangun oleh Khayr.visuals.',
+      'Dari konsultasi pertama hingga peluncuran akhir, semuanya terasa lancar dan profesional.',
+      'Desainnya dengan sempurna mencerminkan identitas klinik kami — bersih, menenangkan, dan dapat dipercaya.',
+      'Sekarang, pasien kami merasa jauh lebih mudah untuk menavigasi layanan kami dan menghubungi kami langsung melalui situs ini.',
+      'Sangat kami rekomendasikan untuk brand mana pun yang ingin meningkatkan kehadiran digital mereka.',
+    ].join(' '),
     name: 'Dr. dr. Raendi Rayendra, Sp.DVE, M.Kes, FINSDV',
     role: 'Owner Klinik Rayendra',
   },
   {
     size: 'small',
-    quote:
-      'Kemarin sempet bingung nyari jasa buat website, akhirnya nemu khayrvisual di instagram, saya coba pakai jasanya, responnya cepat & hasilnya bagus. Saya sangat merekomendasikan untuk UMKM maupun bisnis menengah keatas.',
+    initials: 'MS',
+    quote: [
+      'Kemarin sempet bingung nyari jasa buat website, akhirnya nemu khayrvisual di instagram.',
+      'Saya coba pakai jasanya, responnya cepat & hasilnya bagus.',
+      'Saya sangat merekomendasikan untuk UMKM maupun bisnis menengah keatas.',
+    ].join(' '),
     name: 'Muhammad Satria Alghoni',
     role: 'Owner Garasi Sem9',
   },
+  {
+    size: 'full',
+    initials: 'MR',
+    quote: [
+      'Website saat ini sudah menjadi kebutuhan bagi pelaku usaha, begitu juga dengan KitaAja Digital Agency.',
+      'Website adalah "wajah" pertama yang dilihat oleh client ketika mencarinya di dunia digital.',
+      'Karena begitu pentingnya peran website untuk sebuah usaha, maka saya harus percayakan kepada ahlinya untuk membuat.',
+      'Dan saya percaya khayrvisuals bisa memvisualisasikan kepercayaan itu.',
+    ].join(' '),
+    name: 'Muhammad Robby. AF',
+    role: 'KitaAja Digital Agency',
+  },
 ];
 ---
-<section class="reviews">
-  <div class="reviews-inner">
+<section class="reviews" id="reviews">
+  <div class="inner">
+    <!-- Clients -->
     <div class="clients">
-      <p class="eyebrow">Klien</p>
-      <h2 class="section-title">Mereka yang Percaya Kami</h2>
-      <div class="logos">
+      <div class="head">
+        <span class="pill">Clients</span>
+        <h2 class="title">Trusted by the businesses we work with</h2>
+      </div>
+
+      <div class="logo-panel">
         {logos.map((l) => (
-          <img src={l.src} alt={l.alt} style={`height: ${l.h}px`} loading="lazy" />
+          <div class="logo-cell">
+            <img src={l.src} alt={l.alt} loading="lazy" />
+          </div>
         ))}
       </div>
     </div>
 
-    <div class="review-head">
-      <p class="eyebrow">Review</p>
-      <h2 class="section-title">Apa Kata Mereka</h2>
+    <!-- Testimonials -->
+    <div class="head">
+      <span class="pill">Testimonials</span>
+      <h2 class="title">What they say</h2>
     </div>
 
-    <div class="review-cards">
+    <div class="cards">
       {reviews.map((r) => (
-        <figure class:list={['review', r.size]}>
-          <blockquote class="review-quote">{r.quote}</blockquote>
-          <figcaption class="review-author">
-            <strong class="review-name">{r.name}</strong>
-            <span class="review-role">{r.role}</span>
+        <figure class:list={['card', r.size]}>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote class="quote">{r.quote}</blockquote>
+          <figcaption class="author">
+            <span class="avatar" aria-hidden="true">{r.initials}</span>
+            <span class="who">
+              <strong class="name">{r.name}</strong>
+              <span class="role">{r.role}</span>
+            </span>
           </figcaption>
         </figure>
       ))}
@@ -56,135 +91,229 @@ const reviews = [
 
 <style>
   .reviews {
-    background: #f9f8f8;
-    padding: 0 0 160px;
+    background: #fff;
+    padding: 120px 0;
   }
-  .reviews-inner {
-    max-width: 1072px;
+  .inner {
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 24px;
-  }
-  .eyebrow {
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 19px;
-    text-transform: uppercase;
-    color: #000;
-    text-align: center;
-    margin-bottom: 16px;
-  }
-  .section-title {
-    font-size: clamp(2rem, 3.6vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1.21;
-    letter-spacing: -0.03em;
-    color: var(--accent);
-    text-align: center;
+    padding: 0 32px;
   }
 
-  /* Klien */
-  .clients {
+  /* Shared section headers */
+  .head {
     text-align: center;
-    margin-bottom: 150px;
+    margin-bottom: 48px;
   }
-  .logos {
-    margin-top: 64px;
+  .pill {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: #e6ebfa;
+    color: #1b45be;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .title {
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #111;
+  }
+
+  /* Clients: light panel with logo cells separated by thin lines (5 logos) */
+  .clients {
+    margin-bottom: 112px;
+  }
+  .clients .head {
+    margin-bottom: 40px;
+  }
+  .logo-panel {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: #f5f6fa;
+    border: 1px solid #eceef5;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .logo-cell {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 72px;
+    height: 150px;
+    padding: 28px 24px;
+    border-right: 1px solid #eceef5;
+    transition: background-color 0.3s ease;
   }
-    .logos img {
+  .logo-cell:last-child {
+    border-right: none;
+  }
+  .logo-cell:hover {
+    background: #fff;
+  }
+  .logo-cell img {
+    max-height: 56px;
+    max-width: 100%;
     width: auto;
-    display: block;
+    height: auto;
     object-fit: contain;
     filter: grayscale(1);
-    opacity: 0.7;
-    transition: filter 0.4s ease, opacity 0.4s ease;
+    opacity: 0.55;
+    transition: filter 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
   }
-  .logos img:hover {
+  .logo-cell:hover img {
     filter: grayscale(0);
     opacity: 1;
+    transform: scale(1.04);
   }
 
-  /* Review */
-  .review-head {
-    margin-bottom: 56px;
+  /* Testimonial cards */
+  .cards {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
   }
-  .review-cards {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-   .review {
-    margin: 0;
-    padding: 32px;
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 8px 32px rgba(24, 32, 60, 0.06);
+  .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 32px;
-  }
-  .review.large {
-    flex: 0 0 493px;
-    height: 440px;
-  }
-  .review.small {
-    flex: 1;
-    height: 278px;
-  }
-  .review-quote {
     margin: 0;
-    padding: 0;
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 27px;
-    color: #1a1615;
+    padding: 40px;
+    border-radius: 24px;
+    background: #f5f6fa;
+    border: 1px solid #eceef5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   }
-  .review-author {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(27, 69, 190, 0.08);
+    border-color: rgba(27, 69, 190, 0.2);
+  }
+  .card.full {
+    grid-column: 1 / -1;
+  }
+  .quote-mark {
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 800;
+    color: #1b45be;
+    opacity: 0.25;
+    height: 28px;
+  }
+  .quote {
     margin: 0;
-    padding: 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #222;
+  }
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+  }
+  .avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1b45be;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .who {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
   }
-  .review-name {
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 24px;
-    color: #453f3d;
+  .name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.4;
   }
-  .review-role {
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    line-height: 21px;
-    color: #757170;
+  .role {
+    font-size: 13px;
+    color: #777;
+  }
+
+  @media (max-width: 1000px) {
+    .logo-cell {
+      height: 130px;
+      padding: 22px 16px;
+    }
   }
 
   @media (max-width: 900px) {
     .reviews {
-      padding-bottom: 96px;
+      padding: 88px 0;
+    }
+    .inner {
+      padding: 0 20px;
     }
     .clients {
-      margin-bottom: 96px;
+      margin-bottom: 80px;
     }
-    .logos {
-      gap: 32px;
+    .clients .head {
+      margin-bottom: 32px;
     }
-    .review-cards {
-      flex-direction: column;
+
+    /* Two columns on mobile: 5 logos -> rows of 2, 2, and 1 */
+    .logo-panel {
+      grid-template-columns: repeat(2, 1fr);
     }
-    .review.large,
-    .review.small {
-      flex: none;
-      width: 100%;
-      height: auto;
+    .logo-cell {
+      height: 120px;
+      padding: 20px;
+    }
+    .logo-cell:nth-child(2n) {
+      border-right: none;
+    }
+    .logo-cell:nth-child(-n + 4) {
+      border-bottom: 1px solid #eceef5;
+    }
+    .logo-cell:nth-child(5) {
+      border-bottom: none;
+    }
+
+    .head {
+      margin-bottom: 40px;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .card {
+      padding: 28px;
+    }
+    .card.full {
+      grid-column: auto;
+    }
+    .quote {
+      font-size: 16px;
+      line-height: 1.65;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .logo-cell,
+    .logo-cell img {
+      transition: none;
+    }
+    .card:hover,
+    .logo-cell:hover img {
+      transform: none;
     }
   }
 </style>

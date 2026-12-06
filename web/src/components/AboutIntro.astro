@@ -1,0 +1,212 @@
+---
+const values = [
+  {
+    title: 'Thoughtful Design',
+    text: 'Design that serves your business goals.',
+    icon: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+  },
+  {
+    title: 'Smart Technology',
+    text: 'Leverage modern tools and AI workflows.',
+    icon: 'M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 7h10v10H7z',
+  },
+  {
+    title: 'Real Partnership',
+    text: 'A collaborative partner for your growth.',
+    icon: 'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM4 21a8 8 0 0 1 16 0',
+  },
+];
+---
+<section class="about" id="about">
+  <div class="inner">
+    <div class="grid">
+      <div class="intro">
+        <span class="pill">About Khayr.Visuals</span>
+        <h2 class="title">Good Ideas Deserve Better Digital Experiences.</h2>
+        <p class="text">
+          Your digital presence is more than just a website. It's how people discover your business, understand your value, and decide to work with you.
+        </p>
+        <p class="text">
+          At Khayr.Visuals, we combine design expertise and intelligent technology to turn your ideas into practical digital solutions.
+        </p>
+        <a href="/tentang-kami" class="link">
+          Learn More
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="side">
+        <div class="values">
+          {values.map((v) => (
+            <div class="value">
+              <span class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={v.icon} />
+                </svg>
+              </span>
+              <h3 class="value-title">{v.title}</h3>
+              <p class="value-text">{v.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="photo">
+          <img src="/images/about.png" alt="Meja kerja dengan laptop, tanaman, dan secangkir kopi" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: #fff;
+    padding: 120px 0;
+  }
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  /* Kolom kiri */
+  .intro {
+    padding-right: 72px;
+    border-right: 1px solid #e5e7ef;
+  }
+  .pill {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: #e6ebfa;
+    color: #1b45be;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .title {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #111;
+    margin-bottom: 28px;
+  }
+  .text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 18px;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: #1b45be;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .link svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.25s ease;
+  }
+  .link:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Kolom kanan */
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .value {
+    padding: 0 24px;
+    border-left: 1px solid #e5e7ef;
+  }
+  .value:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #1b45be;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .value-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 8px;
+  }
+  .value-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #777;
+  }
+
+  .photo {
+    margin-top: 48px;
+    border-radius: 22px;
+    overflow: hidden;
+    height: 320px;
+    background: #f5f6fa;
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .about {
+      padding: 88px 0;
+    }
+    .inner {
+      padding: 0 20px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .intro {
+      padding-right: 0;
+      border-right: none;
+    }
+    .values {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .value {
+      padding: 0;
+      border-left: none;
+    }
+    .photo {
+      height: 240px;
+      margin-top: 36px;
+    }
+  }
+</style>

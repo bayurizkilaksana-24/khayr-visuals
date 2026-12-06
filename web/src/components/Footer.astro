@@ -1,40 +1,181 @@
 ---
 const year = new Date().getFullYear();
+const phone = '6287778088602';
+const whatsapp = `https://wa.me/${phone}`;
+
+const menu = [
+  { label: 'Services', href: '/services' },
+  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'About', href: '/tentang-kami' },
+  { label: 'Contact', href: whatsapp },
+];
 ---
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p>© {2025} Khayr Visuals Studio. All rights reserved.</p>
-    <div class="footer-links">
-      <a href="https://www.instagram.com/khayr.visuals" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://wa.me/087778088602" target="_blank" rel="noopener">WhatsApp</a>
+  <div class="inner">
+    <div class="top">
+      <div class="brand">
+        <p class="wordmark">KHAYR.VISUALS</p>
+        <p class="tagline">Design Better. Build Smarter. Grow Further.</p>
+      </div>
+
+      <nav class="menu" aria-label="Footer">
+        {menu.map((m) => (
+          <a href={m.href} target={m.href.startsWith('http') ? '_blank' : undefined} rel={m.href.startsWith('http') ? 'noopener' : undefined}>
+            {m.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="contact">
+        <a href={whatsapp} class="contact-item" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          +62 877 7808 8602
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copy">© {year} Khayr Visuals. All rights reserved.</p>
+
+      <div class="social">
+        <a href="https://www.instagram.com/khayr.visuals" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--border);
-    padding: 40px 0;
-    color: var(--muted);
-    font-size: 0.9rem;
+    background: #fff;
+    border-top: 1px solid #eceef5;
+    padding: 64px 0 36px;
+    color: #111;
   }
-  .footer-inner {
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Top row: brand, menu, contact */
+  .top {
+    display: grid;
+    grid-template-columns: 1.2fr 1.4fr 1fr;
+    gap: 48px;
+    align-items: start;
+    padding-bottom: 48px;
+    border-bottom: 1px solid #eceef5;
+  }
+  .wordmark {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .tagline {
+    font-size: 14px;
+    color: #777;
+    max-width: 280px;
+    line-height: 1.6;
+  }
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    align-content: flex-start;
+  }
+  .menu a {
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .menu a:hover {
+    color: #1b45be;
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .contact-item svg {
+    width: 18px;
+    height: 18px;
+    color: #1b45be;
+    flex-shrink: 0;
+  }
+  .contact-item:hover {
+    color: #1b45be;
+  }
+
+  /* Bottom row: copyright and social */
+  .footer-bottom {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
-  }
-  .footer-links {
-    display: flex;
     gap: 20px;
+    padding-top: 28px;
   }
-  .footer-links a {
-    color: var(--muted);
-    text-decoration: none;
+  .copy {
+    font-size: 13px;
+    color: #777;
   }
-  @media (max-width: 640px) {
-    .footer-inner {
+  .social {
+    display: flex;
+    gap: 12px;
+  }
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #f5f6fa;
+    color: #333;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .social a:hover {
+    background: #1b45be;
+    color: #fff;
+  }
+  .social svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  @media (max-width: 900px) {
+    .site-footer {
+      padding: 48px 0 28px;
+    }
+    .inner {
+      padding: 0 20px;
+    }
+    .top {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+    }
+    .footer-bottom {
       flex-direction: column;
       align-items: flex-start;
     }

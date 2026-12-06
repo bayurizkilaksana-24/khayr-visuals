@@ -1,0 +1,145 @@
+<section class="cta-section">
+  <div class="inner">
+    <div class="band">
+      <div class="left">
+        <span class="pill">Have an idea?</span>
+        <h2 class="title">Let's Make It Happen.</h2>
+      </div>
+
+      <span class="divider" aria-hidden="true"></span>
+
+      <p class="text">
+        Whether you need a professional website or a better digital experience, let's find the right solution for your business.
+      </p>
+
+      <a href="https://wa.me/6287778088602" class="btn" target="_blank" rel="noopener">
+        Let's Talk
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    background: #fff;
+    padding: 40px 0 120px;
+  }
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .band {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 56px 64px;
+    border-radius: 28px;
+    background: linear-gradient(120deg, #eef2fc 0%, #e3eafb 100%);
+    border: 1px solid #e0e7f8;
+  }
+  .left {
+    flex: 1 1 auto;
+  }
+  .pill {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: #fff;
+    color: #1b45be;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .title {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: #111;
+  }
+  .divider {
+    width: 1px;
+    align-self: stretch;
+    background: #c9d4f0;
+  }
+  .text {
+    flex: 0 1 320px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #555;
+  }
+  .btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 28px;
+    border-radius: 100px;
+    background: #1b45be;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 12px 28px rgba(27, 69, 190, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.25s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(27, 69, 190, 0.32);
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 1000px) {
+    .band {
+      flex-wrap: wrap;
+      padding: 44px 36px;
+    }
+    .divider {
+      display: none;
+    }
+    .text {
+      flex: 1 1 100%;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .cta-section {
+      padding: 24px 0 88px;
+    }
+    .inner {
+      padding: 0 20px;
+    }
+    .band {
+      padding: 36px 26px;
+      gap: 24px;
+    }
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn svg {
+      transition: none;
+    }
+    .btn:hover {
+      transform: none;
+    }
+  }
+</style>

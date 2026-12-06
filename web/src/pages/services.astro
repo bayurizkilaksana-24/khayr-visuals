@@ -1,0 +1,484 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServicesHero from '../components/ServicesHero.astro';
+import FAQ from '../components/FAQ.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const whatsapp = 'https://wa.me/6287778088602';
+
+const logos = [
+  { src: '/images/logo-rayendra.png', alt: 'Rayendra Dermatology & Aesthetic Center' },
+  { src: '/images/logo-garasi-sem9.png', alt: 'Garasi Sem9' },
+  { src: '/images/kitaaja-logo.png', alt: 'KitaAja Digital Agency' },
+  { src: '/images/logo-warung-garasi.png', alt: 'Warung Garasi' },
+  { src: '/images/logo-page-snd.png', alt: 'SND – Societe Nurture Dept' },
+];
+
+const services = [
+  {
+    num: '01',
+    title: 'Website Design & Development',
+    subtitle: 'A professional website that explains your business clearly.',
+    desc: 'We build websites that immediately answer your visitors’ main questions: who you are, what you offer, and how to contact you. Every page is responsive, loads fast, and is easy for you to maintain once it’s done.',
+    items: [
+      'Business websites and company profiles',
+      'Clinic and healthcare websites',
+      'Landing pages and campaign websites',
+      'Responsive layouts for mobile, tablet, and desktop',
+      'Basic SEO setup and Google indexing',
+    ],
+    fit: 'SMEs, clinics, and local businesses that need a professional website.',
+  },
+  {
+    num: '02',
+    title: 'Branding',
+    subtitle: 'Consistent visual identity, from logo to every promotional material.',
+    desc: 'Branding is more than a logo. We help your business define a consistent look at every touchpoint, from your website and social media to business cards and proposals.',
+    items: [
+      'Logo design and variations',
+      'Color palette and typography',
+      'Brand guidelines',
+      'Business card, letterhead, and proposal templates',
+      'Consistent social media brand assets',
+    ],
+    fit: 'New businesses, SMEs, and clinics that want to look neat and trustworthy, before or after building a website.',
+  },
+  {
+    num: '03',
+    title: 'Website Optimization & UX Audit',
+    subtitle: 'An existing website, made clearer and better at winning clients.',
+    desc: 'We review your website from a visitor’s point of view: is the main message clear, is the consultation button visible, and does the page load quickly? You get practical recommendations you can act on right away.',
+    items: [
+      'Visitor flow and message clarity audit',
+      'Layout and content improvement recommendations',
+      'Mobile appearance improvements',
+      'Page speed optimization',
+      'Findings report with priority order',
+    ],
+    fit: 'Businesses that already have a website but aren’t getting the clients they expect.',
+  },
+];
+
+const processTracks = [
+  {
+    title: 'For Website',
+    steps: [
+      { title: 'Discovery', text: 'Understanding your business, audience, and website goals.' },
+      { title: 'Strategy', text: 'Defining the main message and the right direction for the website.' },
+      { title: 'Creative Development', text: 'Turning strategy into design and content.' },
+      { title: 'Execution', text: 'Building and launching your website.' },
+      { title: 'Performance & Optimization', text: 'Monitoring results and refining regularly.' },
+    ],
+  },
+  {
+    title: 'For Branding',
+    steps: [
+      { title: 'Discovery', text: 'Understanding your business values and the customers you want to reach.' },
+      { title: 'Positioning', text: 'Defining the main message and how you want your business to be perceived.' },
+      { title: 'Visual Exploration', text: 'Creating several visual directions for you to choose and discuss.' },
+      { title: 'Refinement', text: 'Refining the logo, colors, and typography based on your feedback.' },
+      { title: 'Brand Delivery', text: 'Handing over complete files and brand usage guidelines.' },
+    ],
+  },
+];
+---
+<Layout title="Services – Khayr Visuals" headerTheme="light">
+  <!-- HERO -->
+  <ServicesHero />
+
+  <!-- CLIENTS -->
+  <section class="clients">
+    <div class="inner">
+      <p class="clients-label">Trusted by</p>
+      <div class="logo-panel">
+        {logos.map((l) => (
+          <div class="logo-cell">
+            <img src={l.src} alt={l.alt} loading="lazy" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="inner">
+      {services.map((s, i) => (
+        <article class:list={['service', { reverse: i % 2 === 1 }]}>
+          <div class="service-main">
+            <p class="service-num">{s.num}</p>
+            <h2 class="service-title">{s.title}</h2>
+            <p class="service-sub">{s.subtitle}</p>
+            <p class="service-desc">{s.desc}</p>
+            <p class="service-fit"><strong>Best for:</strong> {s.fit}</p>
+            <a href={whatsapp} class="btn-primary small" target="_blank" rel="noopener">Discuss Your Project</a>
+          </div>
+
+          <div class="service-card">
+            <p class="card-label">What you get</p>
+            <ul class="items">
+              {s.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="process">
+    <div class="inner">
+      <span class="pill">How We Work</span>
+      <h2 class="section-title">Two approaches, one goal: your business looks trustworthy and gets chosen.</h2>
+
+      {processTracks.map((track) => (
+        <div class="track">
+          <h3 class="track-title">{track.title}</h3>
+          <ol class="steps">
+            {track.steps.map((p, i) => (
+              <li class="step">
+                <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+                <h4 class="step-title">{p.title}</h4>
+                <p class="step-text">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FAQ theme="light" />
+
+  <!-- CTA -->
+  <CtaBand />
+</Layout>
+
+<style>
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: #e6ebfa;
+    color: #1b45be;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 100px;
+    background: #1b45be;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: transform 0.2s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Clients */
+  .clients {
+    background: #fff;
+    padding: 72px 0;
+  }
+  .clients-label {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #777;
+    margin-bottom: 24px;
+  }
+  .logo-panel {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: #f5f6fa;
+    border: 1px solid #eceef5;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .logo-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 130px;
+    padding: 22px 20px;
+    border-right: 1px solid #eceef5;
+    transition: background-color 0.3s ease;
+  }
+  .logo-cell:last-child {
+    border-right: none;
+  }
+  .logo-cell:hover {
+    background: #fff;
+  }
+  .logo-cell img {
+    max-height: 56px;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.55;
+    transition: filter 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+  }
+  .logo-cell:hover img {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  /* Services */
+  .services {
+    background: #fff;
+    padding: 120px 0;
+  }
+  .service {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+    padding: 72px 0;
+    border-bottom: 1px solid #eceef5;
+  }
+  .service:first-child {
+    padding-top: 0;
+  }
+  .service:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .service.reverse .service-main {
+    order: 2;
+  }
+  .service.reverse .service-card {
+    order: 1;
+  }
+  .service-num {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1b45be;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+  .service-title {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #111;
+    margin-bottom: 14px;
+  }
+  .service-sub {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #222;
+    margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 18px;
+  }
+  .service-fit {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+  }
+  .service-fit strong {
+    color: #111;
+  }
+  .service-card {
+    background: #f5f6fa;
+    border-radius: 22px;
+    padding: 36px;
+    border: 1px solid #eceef5;
+  }
+  .card-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1b45be;
+    margin-bottom: 18px;
+  }
+  .items {
+    list-style: none;
+    padding: 0;
+  }
+  .items li {
+    position: relative;
+    padding: 14px 0 14px 26px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #222;
+    border-bottom: 1px dashed #d9dde9;
+  }
+  .items li:last-child {
+    border-bottom: none;
+  }
+  .items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 22px;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #1b45be;
+  }
+
+  /* How we work */
+  .process {
+    background: #f5f6fa;
+    padding: 120px 0;
+  }
+  .section-title {
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #111;
+    margin-bottom: 56px;
+    max-width: 680px;
+  }
+  .track + .track {
+    margin-top: 64px;
+  }
+  .track-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #1b45be;
+    margin-bottom: 24px;
+  }
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+  .step {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    border: 1px solid #eceef5;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #1b45be;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 22px;
+  }
+  .step-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .step-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #777;
+  }
+
+  @media (max-width: 1000px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .logo-cell {
+      height: 110px;
+      padding: 18px 16px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .inner {
+      padding: 0 20px;
+    }
+    .clients {
+      padding: 56px 0;
+    }
+    .logo-panel {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .logo-cell {
+      height: 110px;
+      padding: 18px;
+    }
+    .logo-cell:nth-child(2n) {
+      border-right: none;
+    }
+    .logo-cell:nth-child(-n + 4) {
+      border-bottom: 1px solid #eceef5;
+    }
+    .logo-cell:nth-child(5) {
+      border-bottom: none;
+    }
+    .services,
+    .process {
+      padding: 88px 0;
+    }
+    .service {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding: 56px 0;
+    }
+    .service.reverse .service-main,
+    .service.reverse .service-card {
+      order: initial;
+    }
+    .service-card {
+      padding: 28px;
+    }
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .section-title {
+      margin-bottom: 36px;
+    }
+    .track-title {
+      font-size: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary,
+    .logo-cell,
+    .logo-cell img {
+      transition: none;
+    }
+    .btn-primary:hover,
+    .logo-cell:hover img {
+      transform: none;
+    }
+  }
+</style>

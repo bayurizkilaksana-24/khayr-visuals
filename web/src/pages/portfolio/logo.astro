@@ -1,166 +1,191 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import CTA from '../../components/CTA.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import RevealWords from '../../components/RevealWords.astro';
 
+const whatsapp = 'https://wa.me/[nomor]';
+
 const logos = [
-  { src: '/images/logo-page-lemoya.avif', alt: 'Logo LEMOYA – Dengan Air Kita Hidup' },
-  { src: '/images/logo-page-garasi.avif', alt: 'Logo Garasi.Sem9 – Rent Car' },
-  { src: '/images/logo-page-warung-garasi.avif', alt: 'Logo Warung Garasi – Art & Taste' },
-  { src: '/images/logo-page-sianalle.avif', alt: 'Logo Sianalle – Skin Care' },
-  { src: '/images/logo-page-taku.avif', alt: 'Logo Taku – Tandur Tuku Selaras' },
-  { src: '/images/logo-page-glms.avif', alt: 'Logo glms – Guna Alumaris, Manah & Sukma' },
-  { src: '/images/logo-page-buburmaskas.avif', alt: 'Logo Mas Kos – Bubur Ayam Spesial Pandan Wangi' },
-  { src: '/images/logo-page-snd.png', alt: 'Logo SND - Societe Nurture Dept' },
+  { src: '/images/logo-page-lemoya.avif', alt: 'LEMOYA logo – Dengan Air Kita Hidup' },
+  { src: '/images/logo-page-garasi.avif', alt: 'Garasi.Sem9 logo – Rent Car' },
+  { src: '/images/logo-page-warung-garasi.avif', alt: 'Warung Garasi logo – Art & Taste' },
+  { src: '/images/logo-page-sianalle.avif', alt: 'Sianalle logo – Skin Care' },
+  { src: '/images/logo-page-taku.avif', alt: 'Taku logo – Tandur Tuku Selaras' },
+  { src: '/images/logo-page-glms.avif', alt: 'glms logo – Guna Alumaris, Manah & Sukma' },
+  { src: '/images/logo-page-buburmaskas.avif', alt: 'Mas Kos logo – Bubur Ayam Spesial Pandan Wangi' },
+  { src: '/images/logo-page-snd.png', alt: 'SND logo – Societe Nurture Dept' },
 ];
 ---
-<Layout title="Logo – Portfolio – Khayr Visuals">
-  <section class="logo-hero">
+<Layout title="Logo – Portfolio – Khayr Visuals" headerTheme="light">
+  <!-- HERO -->
+  <section class="hero">
     <div class="inner">
-      <p class="label rw-block" style="--d:0.1s">Logo</p>
-      <h1 class="page-title">
-        <RevealWords segments={[{ text: 'Mulai dengan visi, tumbuh dengan identitas.' }]} />
-      </h1>
-      <p class="lead">
+      <span class="pill rw-block" style="--d:0.1s">Portfolio · Logo</span>
+      <h1 class="hero-title">
         <RevealWords
-          delay={0.8}
-          step={0.035}
           segments={[
-            { text: 'Kami percaya setiap ide besar dimulai dari sebuah visi sederhana. Biarkan kami membantunya tumbuh melalui desain logo yang berkarakter dan elegan.' },
+            { text: 'Start with a vision,', class: 'rw-accent' },
+            { text: 'grow with an identity.' },
           ]}
         />
+      </h1>
+      <p class="lead rw-block" style="--d:0.9s">
+        We believe every great idea starts from a simple vision. Let us help it grow through logo designs that are characterful and elegant.
       </p>
     </div>
   </section>
 
-  <section class="logofolio">
+  <!-- LOGOFOLIO -->
+  <section class="gallery">
     <div class="inner">
       <p class="intro">
-        Selamat datang di logofolio kami, arsip yang mendokumentasikan setiap logo yang telah kami buat selama bertahun-tahun.
+        Welcome to our logofolio, an archive documenting every logo we’ve created over the years.
       </p>
 
-      <div class="logo-grid">
+      <div class="grid">
         {logos.map((l) => (
-          <div class="logo-cell">
+          <div class="tile">
             <img src={l.src} alt={l.alt} loading="lazy" />
           </div>
         ))}
       </div>
     </div>
   </section>
-
-  <CTA />
+  
+  <!-- CTA -->
+  <CtaBand />
 </Layout>
 
 <style>
   .inner {
-    max-width: 1072px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 32px;
   }
 
-  /* Hero: hitam, sesuai desain */
-  .logo-hero {
-    background: #000;
-    color: #fff;
-    padding: 180px 0 120px;
+  /* Hero */
+  .hero {
+    background: #f5f6fa;
+    padding: 150px 0 100px;
   }
-  .label {
-    font-family: 'Inter', sans-serif;
-    font-size: 18px;
-    line-height: 24px;
-    color: #fff;
-    margin-bottom: 20px;
+  .pill {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: #e6ebfa;
+    color: #1b45be;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
   }
-  .page-title {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    font-size: clamp(2.25rem, 4.4vw, 3.9rem);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    color: #fff;
+  .hero-title {
+    font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: #111;
     max-width: 760px;
     margin-bottom: 24px;
   }
   .lead {
-    font-family: 'Poppins', sans-serif;
     font-size: 18px;
-    line-height: 27px;
-    color: #9aa0b4;
-    max-width: 640px;
+    line-height: 1.65;
+    color: #666;
+    max-width: 620px;
   }
 
-  /* Logofolio: putih */
-  .logofolio {
+  /* Logo gallery */
+  .gallery {
     background: #fff;
-    padding: 120px 0 140px;
+    padding: 110px 0;
   }
   .intro {
-    font-family: 'Poppins', sans-serif;
-    font-size: 18px;
-    line-height: 28px;
-    color: #6c748f;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #666;
     text-align: center;
-    max-width: 680px;
-    margin: 0 auto 96px;
+    max-width: 640px;
+    margin: 0 auto 64px;
   }
-
-  /* Grid tiga kolom, item terakhir otomatis di tengah bila jumlahnya ganjil */
-  .logo-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 120px;
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
   }
-  .logo-cell {
-    width: 33.333%;
-    height: 180px;
+  .tile {
     display: flex;
     align-items: center;
     justify-content: center;
+    height: 190px;
+    padding: 28px;
+    border-radius: 22px;
+    background: #f5f6fa;
+    border: 1px solid #eceef5;
+    transition: background-color 0.45s ease, transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
   }
-  .logo-cell img {
-    max-width: 70%;
-    max-height: 160px;
+  .tile img {
+    max-width: 100%;
+    max-height: 100px;
     width: auto;
     height: auto;
     object-fit: contain;
-    display: block;
+    /* Default: logo tampil grayscale */
     filter: grayscale(1);
-    transition: filter 0.4s ease;
+    opacity: 0.75;
+    transition: filter 0.45s ease, opacity 0.45s ease, transform 0.45s ease;
   }
-  .logo-cell:hover img {
+  /* On hover: the tile lifts with a blue outline, and the logo returns to its original colors */
+  .tile:hover {
+    background: #fff;
+    border-color: rgba(27, 69, 190, 0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(27, 69, 190, 0.12);
+  }
+  .tile:hover img {
     filter: grayscale(0);
+    opacity: 1;
+    transform: scale(1.05);
   }
 
-  /* Footer ikut gelap, sesuai desain halaman logo */
-  :global(body:has(.logo-hero) .footer-bottom) {
-    background: #000;
-    color: #fff;
-  }
-  :global(body:has(.logo-hero) .footer-bottom a) {
-    color: #fff;
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   @media (max-width: 900px) {
-    .logo-hero {
-      padding: 140px 0 80px;
+    .hero {
+      padding: 120px 0 72px;
     }
-    .logofolio {
-      padding: 80px 0 96px;
+    .inner {
+      padding: 0 20px;
+    }
+    .gallery {
+      padding: 88px 0;
     }
     .intro {
-      margin-bottom: 64px;
+      margin-bottom: 40px;
     }
-    .logo-grid {
-      row-gap: 64px;
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
-    .logo-cell {
-      width: 50%;
-      height: 140px;
+    .tile {
+      height: 150px;
+      padding: 20px;
     }
-    .logo-cell img {
-      max-height: 110px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile,
+    .tile img {
+      transition: none;
+    }
+    .tile:hover,
+    .tile:hover img {
+      transform: none;
     }
   }
 </style>

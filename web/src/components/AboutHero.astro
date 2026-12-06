@@ -1,0 +1,140 @@
+---
+import RevealWords from './RevealWords.astro';
+---
+<section class="hero">
+  <div class="inner grid">
+    <div class="copy">
+      <span class="pill rw-block" style="--d:0.1s">About Us</span>
+
+      <h1 class="hero-title">
+        <RevealWords
+          segments={[
+            { text: 'Kindness behind every' },
+            { text: 'design.', class: 'rw-accent' },
+          ]}
+        />
+      </h1>
+
+      <p class="lead rw-block" style="--d:0.9s">
+        Khayr Visuals is a strategic design studio run by senior designers with over 7 years of experience in UI/UX. We help brands stand out with designs that speak directly to their customers.
+      </p>
+    </div>
+
+    <!-- 3D ripple scene (desktop only) -->
+    <div class="visual">
+      <div class="ripple-3d" id="about-3d" role="img" aria-label="Animated ripples representing positive impact"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: #f5f6fa;
+    padding: 150px 0 110px;
+    overflow: hidden;
+  }
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  /* Left column */
+  .pill {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: #e6ebfa;
+    color: #1b45be;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: #111;
+    margin-bottom: 28px;
+  }
+  .lead {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #777;
+    max-width: 540px;
+  }
+
+  /* Right column: 3D ripples */
+  .visual {
+    position: relative;
+    height: 520px;
+  }
+  .ripple-3d {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+  .ripple-3d canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      padding: 120px 0 90px;
+    }
+    .inner {
+      padding: 0 20px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .lead {
+      font-size: 16px;
+    }
+  }
+
+  /* Mobile: text only, no 3D scene */
+  @media (max-width: 767px) {
+    .visual {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { mount } from '../scripts/about-hero-rings.js';
+
+  let handle = null;
+
+  function start() {
+    if (handle) return;
+    const el = document.getElementById('about-3d');
+    if (!el) return;
+    // Mobile uses text only, so the scene is not created there
+    if (!window.matchMedia('(min-width: 768px)').matches) return;
+    handle = mount(el);
+  }
+
+  function stop() {
+    if (handle) {
+      handle.dispose();
+      handle = null;
+    }
+  }
+
+  start();
+  document.addEventListener('astro:page-load', start);
+  document.addEventListener('astro:before-swap', stop);
+</script>

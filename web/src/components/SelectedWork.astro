@@ -1,0 +1,241 @@
+---
+const projects = [
+  {
+    name: 'Rayendra Clinic',
+    category: 'Website Design & Development',
+    src: '/images/detail-rayendra.avif',
+    alt: 'Tampilan website Rayendra Clinic',
+    href: '/portfolio/website',
+  },
+  {
+    name: 'Garasi Sem9',
+    category: 'UI/UX & Digital Product Design',
+    src: '/images/detail-garasi.avif',
+    alt: 'Tampilan website Garasi Sem9',
+    href: '/portfolio/website',
+  },
+  {
+    name: 'KitaAja Digital Agency',
+    category: 'Website Design',
+    src: '/images/kita-aja.png',
+    alt: 'Tampilan website KitaAja',
+    href: '/portfolio/website',
+  },
+];
+
+const logoPreview = [
+  { src: '/images/logo-page-lemoya.avif', alt: 'Logo LEMOYA' },
+  { src: '/images/logo-page-taku.avif', alt: 'Logo Taku' },
+  { src: '/images/logo-page-sianalle.avif', alt: 'Logo Sianalle' },
+  { src: '/images/logo-page-buburmaskas.avif', alt: 'Logo Mas Kos' },
+];
+---
+<section class="work" id="work">
+  <div class="inner">
+    <div class="grid">
+      <div class="intro">
+        <span class="pill">Selected Work</span>
+        <h2 class="title">A Selection of Work We're Proud Of.</h2>
+        <p class="text">
+          Every project starts with a challenge. Here's how we turn business needs into meaningful digital experiences.
+        </p>
+        <a href="/portfolio" class="btn">Explore All Projects</a>
+      </div>
+
+      <div class="projects">
+        {projects.map((p) => (
+          <a href={p.href} class="project">
+            <div class="thumb">
+              <img src={p.src} alt={p.alt} loading="lazy" />
+            </div>
+            <h3 class="name">{p.name}</h3>
+            <p class="category">{p.category}</p>
+          </a>
+        ))}
+
+        <a href="/portfolio/logo" class="project">
+          <div class="thumb logos">
+            {logoPreview.map((l) => (
+              <span class="logo-cell">
+                <img src={l.src} alt={l.alt} loading="lazy" />
+              </span>
+            ))}
+          </div>
+          <h3 class="name">Logo & Branding</h3>
+          <p class="category">Brand Identity Design</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    background: #fff;
+    padding: 120px 0;
+  }
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.6fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  /* Kolom kiri */
+  .pill {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: #e6ebfa;
+    color: #1b45be;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .title {
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #111;
+    margin-bottom: 20px;
+  }
+  .text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 32px;
+    max-width: 380px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 54px;
+    padding: 0 28px;
+    border-radius: 100px;
+    background: #1b45be;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 12px 28px rgba(27, 69, 190, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(27, 69, 190, 0.3);
+  }
+
+  /* Kolom kanan: empat tile */
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .project {
+    display: block;
+    text-decoration: none;
+    color: #111;
+  }
+  .thumb {
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0f1b3d;
+    border: 1px solid #eceef5;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project:hover .thumb img {
+    transform: scale(1.05);
+  }
+
+  /* Tile Logo & Branding: kumpulan logo dalam kotak terang */
+  .thumb.logos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #eceef5;
+  }
+  .logo-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .logo-cell img {
+    width: 100%;
+    height: 100%;
+    max-height: 70px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project:hover .logo-cell img {
+    transform: scale(1.08);
+  }
+
+  .name {
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .category {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #777;
+  }
+
+  @media (max-width: 1000px) {
+    .projects {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .work {
+      padding: 88px 0;
+    }
+    .inner {
+      padding: 0 20px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .text {
+      max-width: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thumb img,
+    .logo-cell img,
+    .btn {
+      transition: none;
+    }
+    .project:hover .thumb img,
+    .project:hover .logo-cell img,
+    .btn:hover {
+      transform: none;
+    }
+  }
+</style>
